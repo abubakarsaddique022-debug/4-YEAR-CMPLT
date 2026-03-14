@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141414, #584d4a);
+    color: #f87474;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.page.active {
+    display: block;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #ff6f91;
+    color: #fff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff3c6a;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+.fade {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background-color: #ff3c6a;
+  transform: rotate(45deg);
+  left: 50%;
+  bottom: 0;
+  animation: floatHeart 4s linear infinite;
+  opacity: 0.7;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff3c6a;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 1;}
+  100% { transform: translateX(-50px) translateY(-600px) rotate(45deg); opacity: 0;}
+}
+
+/* Memories images */
+.memories img {
+    width: 150px;
+    height: 150px;
+    margin: 10px;
+    border-radius: 12px;
+    animation: fadeIn 1.5s ease-in-out;
+}
